@@ -1401,6 +1401,9 @@ h2 {
   padding-bottom: 3px;
   margin-bottom: 7px;
 }
+.lcd.dl .txt {
+  font-size: 0.9em;
+}
 .lcd .txt {
   animation: sms 0.35s steps(5);
 }

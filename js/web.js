@@ -184,7 +184,16 @@
   // 1000 mil: scroll jde z východu na západ, telefon ukazuje tehdejší SMS
   {
     const S = (SMS = [
-        [1, '5. 7.', 'Start', 9, 9, 9, 'Bylo nebyl.. Jeden clovek udelal prvni krok. Pak dalsich 40 tisic. Za 6 hodin 30 km.'],
+        // druhá SMS téhož dne má půlku a nemá vlastní ceduli
+        [
+          1,
+          '5. 7.',
+          'Start',
+          9,
+          9,
+          9,
+          'Bylo nebyl.. Jeden clovek udelal prvni krok. Pak dalsich 40 tisic. Za 6 hodin 30 km. Cesta z vychodu na zapad teprve zacina.',
+        ],
         [
           2,
           '6. 7.',
@@ -192,7 +201,7 @@
           8,
           8,
           9,
-          'Nozicky zazili celodenni asfalt. Zemplinska Sirava je fakt nadherna - videt uz ji znovu nepotrebuju.',
+          'Nozicky zazili celodenni asfalt. Zemplinska Sirava je fakt nadherna - videt uz ji znovu nepotrebuju. Diky za meloun a jdu z Lesne k Davidovu',
         ],
         [
           3,
@@ -203,12 +212,33 @@
           9,
           'Co jsem neusel v dalkovych metrech to jsem si nastoupal. Sedime v hospode a cekame na lepsi pocasi',
         ],
-        [5, '9. 7.', 'Slovinky', 9, 9, 9, 'Dnes krasnych 53km, protancil jsem na vrchol.'],
+        [4, '8. 7.', 'Zítra zase', 9, 9, 9, 'zítra zase'],
+        [5, '9. 7.', 'Slovinky', 9, 9, 9, 'Dnes krasnych 53km, protancil jsem na vrchol. Nocleh najdu ve Slovinkach.Psychika tak 15'],
         [6, '10. 7.', 'Jen 30 km', 5, 8, 9, 'Dneska jen 30 zustal jsem ve Spisske, rano pokracuju jako novy clovek.'],
-        [8, '12. 7.', 'Pětina cesty', 7, 9, 7, 'Boty jsou v polovine zivotnosti. Mam za sebou 1/5 zavodu. Natekl mi kotnik.'],
+        [7, '11. 7.', 'Ranní krize', 9, 8, 9, 'Ranni krize je pryc premyslim zda dam divadelni bivak v Liptovske Teplicke.'],
+        [
+          8,
+          '12. 7.',
+          'Pětina cesty',
+          7,
+          9,
+          7,
+          'Boty jsou v polovine zivotnosti. Mam za sebou 1/5 zavodu. Natekl mi kotnik.Vcera jsem poznal pohostinost domorodcu, jeste jednou diky!!!',
+        ],
+        [9, '13. 7.', 'Bylo dobře', 7, 8, 9, 'Dneska bylo dobre'],
+        [10, '14. 7.', 'Krížna', 7, 9, 8, 'Krizna byla krasna, snad se uz jen trikrat vyspim a budu v Cechach.'],
         [11, '15. 7.', 'Dolina', 8, 8, 8, 'Uz vim co znamena dolina'],
-        [12, '16. 7.', 'Medvěd', 8, 9, 7, 'O 1h jsem nevidel medveda ve vsi jak zere tresne. Dnes bylo dnes. Muj oblibeny den.'],
-        [13, '17. 7.', 'CP1', 8, 8, 9, 'Opustil jsem zonu medvedich zakazu. Celovka se tesi na svou prvni akci'],
+        [
+          12,
+          '16. 7.',
+          'Medvěd',
+          8,
+          9,
+          7,
+          'O 1h jsem nevidel medveda ve vsi jak zere tresne. Dnes bylo dnes. Muj oblibeny den. Zazil jsem krasny vecer na chate Baske. Zustavam v bivaku',
+        ],
+        [13, '17. 7.', 'CP1', 9, 5, 9, 'CP 1'],
+        [13.5, '17. 7.', 'CP1', 8, 8, 9, 'Opustil jsem zonu medvedich zakazu. Celovka se tesi na svou prvni akci'],
         [
           14,
           '18. 7.',
@@ -218,9 +248,39 @@
           9,
           'Za posledni eura jsem doplnil zasobu sudocreme. Nemam stesti na vyber ceskych hospod, Slovenske byli zabavnejsi.',
         ],
-        [15, '19. 7.', 'Všemina', 7, 6, 8, 'Neslape mi to, u hospody vzdy zacne neskutecny parak a nebo zacne prset.'],
+        [
+          15,
+          '19. 7.',
+          'Všemina',
+          7,
+          6,
+          8,
+          'Neslape mi to, u hospody vzdy zacne neskutecny parak a nebo zacne prset.Myslivci ve Vsemine delaji fakt super cervencovou noc!',
+        ],
         [16, '20. 7.', 'Skoro půlka', 7, 7, 8, '80km do pulky se mi zda jako malo. Vim ze to bude jeste bolet'],
-        [18, '22. 7.', 'CP2', 8, 9, 7, 'Jsem plny zazitku, krasny vychod slunce u pradedu z Dlouhych Strani. Tak pujdu dal'],
+        [
+          17,
+          '21. 7.',
+          'Před CP2',
+          6,
+          6,
+          7,
+          'Od vcerejsi SMS jsem ze vzdalenosti ukrojil jen 30km. Zitra chci byt v cp2.Ted je to tezke pac jdu misty, ktere trochu znam...',
+        ],
+        [18, '22. 7.', 'CP2', 8, 9, 7, 'CP2Jsem plny zazitku, krasny vychod slunce u pradedu z Dlouhych Strani.Tak pujdu dal'],
+        [18.5, '22. 7.', 'CP2', 8, 9, 7, 'ráno budu pokračovat'],
+        [19, '23. 7.', 'Samý déšť', 9, 9, 6, 'Dopoledne se mi slo az nezvykle slvele. Odpoledne dest, dest, dest.'],
+        [20, '24. 7.', 'Mokrý spacák', 9, 9, 7, 'Jde se krasne, ikdyz rano jsem dlouho susil spacak.'],
+        [21, '25. 7.', 'Špičák', 9, 9, 6, 'Jsem teprve pod spicakem, tak jdu dal.'],
+        [
+          22,
+          '26. 7.',
+          'Večerní chůze',
+          9,
+          9,
+          9,
+          'Vcera v Poloci nad Metuji hrali Tragedis a ja je nestihl o dve hodiny. Vecer se mi slape vzdy lepe nez pres den.',
+        ],
         [23, '27. 7.', 'Krkonoše', 9, 9, 9, 'Pisu to na tajnaka, v kine se mobilu nepouzivaji. Hraji: zapad Slunce pri sestupu z Krkonos.'],
         [24, '28. 7.', 'CP3', 9, 9, 9, 'Jsem na CP3 musim uz udelat jen spoustu kroku do cile.'],
         [
@@ -242,10 +302,38 @@
           9,
           'Pri psani teto SMS zastavilo auto, zda jsem v pohode, nebo potrebuju pomoc. To vypadam uz tak blbe? :D',
         ],
-        [29, '2. 8.', 'Poslední dny', 9, 9, 9, 'Posledni dny na milich. Diky vsem, ktere jsem tu potkal!!!'],
+        [27.5, '31. 7.', 'U silnice', 9, 9, 9, 'jen doplnim, ze to potesilo. Ze existuji ridici(lide) co maji starost.'],
+        [
+          28,
+          '1. 8.',
+          'Ponožky',
+          9,
+          7,
+          5,
+          'Je to prima. Planovat neumim ani hodinu dopredu.z ponozek se mi stavaji cisarovi ponozky. Tady je asi nejlepsi mit to fuk.',
+        ],
+        [
+          29,
+          '2. 8.',
+          'Poslední dny',
+          9,
+          9,
+          9,
+          'Posledni dny na milich. Diky vsem, ktere jsem tu potkal!!! Diky i vam co fandite u displeje! :)',
+        ],
+        [
+          30,
+          '3. 8.',
+          'Obdiv',
+          9,
+          9,
+          9,
+          'Obdivuji vsechny co vystartovali a obzvlaste ty co uz maji nejake DNF za sebou a zkusili to znovu. Nechapu vas jste husti.',
+        ],
         [31, '4. 8.', 'Cíl', 9, 9, 9, 'Finish!'],
       ]),
-      X = (d) => -(d - 1) * 240;
+      X = (d) => -(d - 1) * 240,
+      CD = S.filter((s) => s[0] % 1 === 0);
     const hr = (x, z, w, h, c, s) => {
       let q = `M0 ${h}`;
       const N = 7;
@@ -269,7 +357,7 @@
       Array.from({ length: 64 }, (_, i) =>
         sm(-i * 122 + 320, -110 + ((i * 47) % 70), 58 + ((i * 31) % 62), ['#0c7a62', '#12594a', '#0c9a7b'][i % 3]),
       ).join('') +
-      S.map(
+      CD.map(
         (s) =>
           b(X(s[0]), 0, -20, 9, 140, 9, '#141414') +
           b(
@@ -293,8 +381,8 @@
       if (i === v) return;
       v = i;
       const s = S[i];
-      CE.forEach((c, k) => c.classList.toggle('on', k === i));
-      $('den').innerHTML = `Den ${s[0]}<small>${s[1]} 2026, ${s[2]}</small>`;
+      CE.forEach((c, k) => c.classList.toggle('on', CD[k][0] === Math.floor(s[0])));
+      $('den').innerHTML = `Den ${Math.floor(s[0])}<small>${s[1]} 2026, ${s[2]}</small>`;
       $('mer').innerHTML = [
         ['Fyzička', s[3]],
         ['Psychika', s[4]],
@@ -303,6 +391,7 @@
         .map(([a, q]) => `<div>${a}<i style="--v:${q}"></i>${q}</div>`)
         .join('');
       $('lcd').innerHTML = `<p><span>SMS ${s[1]}</span><span>#96</span></p><p class="txt">${s[6]}</p>`;
+      $('lcd').classList.toggle('dl', s[6].length > 110);
     };
     $('mile').addEventListener('progress', (e) => den(e.detail));
     den(calm ? 1 : 0);
