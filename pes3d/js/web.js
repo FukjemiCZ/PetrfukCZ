@@ -4,11 +4,11 @@ import {vytvor} from './pes3d.js';
 import {Quaternion,Vector3} from 'three';
 (async()=>{
  const S=[...document.querySelectorAll('[data-pes]')];if(!S.length)return;
- const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,H=1.3,CY=.5,c=document.createElement('canvas');let o;
- try{o=await vytvor(c,data.slice().buffer,{ortho:true,chlupu:innerWidth<700||(navigator.hardwareConcurrency||8)<5?45000:90000,dpr:Math.min(devicePixelRatio||1,2)})}catch(e){return}
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,maly=matchMedia('(max-width:820px),(pointer:coarse)').matches,H=1.3,CY=.5,c=document.createElement('canvas');let o;
+ try{o=await vytvor(c,data.slice().buffer,{ortho:true,chlupu:maly?24000:(navigator.hardwareConcurrency||8)<5?45000:90000,dpr:Math.min(devicePixelRatio||1,2)})}catch(e){return}
  const POZY=e=>[...new Set([e.dataset.pes,'stoji','sedi','lezi','bezi'])],st=new Map(S.map(e=>[e,{poza:e.dataset.pes,yaw:+e.dataset.yaw,pitch:+e.dataset.pitch,v:0}]));let kde=null,t0=0,vel=0,my=0,mp=0,hy=0,hp=0,beh=0;
  const hlava=o.obj.getObjectByName('head'),krk=o.obj.getObjectByName('neck'),q2=new Quaternion(),osa=new Vector3(),otoc=(k,a,u)=>{k.parent.getWorldQuaternion(q2).invert();k.quaternion.premultiply(q.setFromAxisAngle(osa.copy(a).applyQuaternion(q2),u))};let zakl=null,vy=0,vp=0;const Y=new Vector3(0,1,0),Z=new Vector3(0,0,1),q=new Quaternion();
- const obraz=dt=>{const s=st.get(kde),w=kde.clientWidth;if(!w)return;const cil0=Math.min(900,Math.ceil(w/150)*150);if(cil0!==vel){vel=cil0;o.r.setPixelRatio(cil0>600?Math.min(devicePixelRatio||1,1.5):2);o.r.setSize(cil0,cil0,false)}
+ const obraz=dt=>{const s=st.get(kde),w=kde.clientWidth;if(!w)return;const cil0=Math.min(900,Math.ceil(w/150)*150);if(cil0!==vel){vel=cil0;o.r.setPixelRatio(maly?1.5:cil0>600?Math.min(devicePixelRatio||1,1.5):2);o.r.setSize(cil0,cil0,false)}
   if(beh&&(beh-=dt)<=0){beh=0;s.poza=kde.dataset.pes;o.hraj(s.poza)}
   // pohyb z animace, potom natočení za kurzorem: krk vezme 45 %, hlava zbytek, vždy kolem svislé osy světa
   if(zakl){krk.quaternion.copy(zakl[0]);hlava.quaternion.copy(zakl[1])}o.mx.update(dt);zakl=[krk.quaternion.clone(),hlava.quaternion.clone()];
@@ -25,4 +25,6 @@ import {Quaternion,Vector3} from 'three';
   e.addEventListener('pointermove',a=>{if(x===null)return;if(Math.abs(a.clientX-x0)>5)tah=true;st.get(e).yaw-=(a.clientX-x)*.011;x=a.clientX;if(calm&&e===kde)obraz(0)});
   ['pointerup','pointercancel'].forEach(n=>e.addEventListener(n,()=>{x=null}));e.addEventListener('click',()=>{if(!tah)dalsi(e);tah=false});e.addEventListener('pes',a=>dalsi(e,a.detail))});
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){my=e.clientX;mp=e.clientY}},{passive:true});
+ // když telefon grafiku odebere, zůstane místo živého psa jeho obrázek
+ c.addEventListener('webglcontextlost',()=>{io.disconnect();sem(null);c.remove()});
  window.PES=o})();

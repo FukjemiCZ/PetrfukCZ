@@ -590,9 +590,6 @@ h2 {
 #rekord .model > svg {
   transform: translateZ(calc(var(--z) * var(--g) * 1px));
   position: absolute;
-  inset: 0;
-  width: 600px;
-  height: 600px;
   overflow: visible;
 }
 #rekord .shade {
@@ -1254,6 +1251,11 @@ h2 {
   bottom: 150px;
   transform-style: preserve-3d;
   transform: scale(var(--s, 1)) rotateX(-13deg) rotateY(calc(7deg + var(--mx) * 4deg)) translateX(calc(var(--p) * 7200px));
+}
+.zem {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: translateX(calc(var(--p) * -7200px));
 }
 .kopec {
   position: absolute;

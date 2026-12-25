@@ -12,7 +12,21 @@
   const $ = (i) => document.getElementById(i),
     n = (v) => (v < 100 ? v : Math.round(v)).toLocaleString('cs-CZ'),
     f = RACES.filter((r) => r.t !== 'DNF'),
-    calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
+    // telefon: méně vrstev, protože má na stránku mnohem míň paměti než počítač
+    MALY = matchMedia('(max-width: 820px), (pointer: coarse)').matches,
+    // obdélník, do kterého se vejde každé patro kopce, s okrajem na značenou trasu
+    OBRYS = TERRAIN.map((p) => {
+      const c = p
+          .replace(/H([\d.]+)V([\d.]+)H([\d.]+)/g, 'L$1 0L$1 $2L$3 $2')
+          .match(/-?[\d.]+/g)
+          .map(Number),
+        x = c.filter((_, i) => i % 2 === 0),
+        y = c.filter((_, i) => i % 2),
+        a = Math.floor(Math.min(...x)) - 6,
+        b = Math.floor(Math.min(...y)) - 6;
+      return [a, b, Math.ceil(Math.max(...x)) + 6 - a, Math.ceil(Math.max(...y)) + 6 - b];
+    });
   const km = n(f.reduce((a, r) => a + r.km, 0)),
     up = n(f.reduce((a, r) => a + r.up, 0)),
     cas = (r) => (r.t === 'DNF' ? 'nedokončeno' : r.t),
@@ -110,13 +124,22 @@
     const H = 24,
       C = ['#4f8a4a', '#62a052', '#7db55c', '#9cc768', '#bdd377', '#dcd983', '#e6c46c', '#d9a257', '#c98549', '#f6f1e4'],
       D = ['#264b2a', '#33602f', '#477138', '#5e8240', '#7c8f49', '#97944f', '#a07f3d', '#935f2d', '#7f4a24', '#b9ab92'];
-    const s = (z, p, f, x = '') => `<svg viewBox="0 0 600 600" style="--z:${z}"><path d="${p}" fill="${f}" ${x}/></svg>`;
+    // vrstva zabírá jen svůj obrys, ne celých 600 × 600, a stín od patra výš se kreslí rovnou do ní, šetří to paměť grafiky
+    const vrstva = (i, z, o, k = '') => {
+      const [x, y, w, h] = OBRYS[i];
+      return `<svg class="${k}" viewBox="${x} ${y} ${w} ${h}" style="--z:${z};left:${x}px;top:${y}px;width:${w}px;height:${h}px">${o}</svg>`;
+    };
+    const STENY = MALY ? [2] : [1, 2, 3];
     let o = '<div class="shade"></div>';
     TERRAIN.forEach((p, i) => {
-      if (i)
-        o += `<svg viewBox="0 0 600 600" style="--z:${i * H - H + 1};left:-7px;top:9px"><path d="${p}" fill="#0b2417" opacity=".3"/></svg>`;
-      for (let k = i ? 1 : -3; k < 4; k++) o += s(i * H - H + (k * H) / 4, p, D[i]);
-      o += `<svg viewBox="0 0 600 600" style="--z:${i * H}"><path d="${p}" fill="${C[i]}" stroke="#ffffff66" stroke-width="1.2"/>${TRAIL[i] ? `<path d="${TRAIL[i]}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="${TRAIL[i]}" fill="none" stroke="#e02a1f" stroke-width="5" stroke-linejoin="round"/>` : ''}</svg>`;
+      for (const k of i ? STENY : [-2, 0, ...STENY]) o += vrstva(i, i * H - H + (k * H) / 4, `<path d="${p}" fill="${D[i]}"/>`);
+      const stin = TERRAIN[i + 1] ? `<path d="${TERRAIN[i + 1]}" fill="#0b2417" opacity=".3" transform="translate(-7 9)"/>` : '';
+      o += vrstva(
+        i,
+        i * H,
+        `<path d="${p}" fill="${C[i]}" stroke="#ffffff66" stroke-width="1.2"/>${stin}${TRAIL[i] ? `<path d="${TRAIL[i]}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="${TRAIL[i]}" fill="none" stroke="#e02a1f" stroke-width="5" stroke-linejoin="round"/>` : ''}`,
+        'vrch',
+      );
     });
     ['112 km Donbas', '4 249 m Šerák', '80 km za 14:54'].forEach((t, i) => {
       const [x, y, l] = PINS[i];
@@ -345,8 +368,7 @@
       `<div class="kopec" style="left:${x - h * 0.3}px;top:${-h}px;width:${h * 0.6}px;height:${h}px;transform:translateZ(${z}px)"><svg viewBox="0 0 60 100"><path d="M30 0L52 40H42L60 82H35V100H25V82H0L18 40H8Z" fill="${c}" stroke="#fffbe9" stroke-width="3" stroke-linejoin="round"/></svg></div>`;
     const vy = (d) => (d < 3 ? 90 : d < 13 ? 250 : d < 17 ? 150 : d < 20 ? 230 : d < 25 ? 210 : 120);
     $('svet').innerHTML =
-      b(-3600, 24, 0, 10400, 24, 560, '#7fb58c') +
-      b(-3600, 1, 60, 10400, 2, 74, '#ead9a8') +
+      `<div class="zem">${b(0, 24, 0, 4400, 24, 560, '#7fb58c') + b(0, 1, 60, 4400, 2, 74, '#ead9a8')}</div>` +
       Array.from({ length: 29 }, (_, i) => {
         const d = i * 1.25 - 1.5;
         return (
@@ -373,8 +395,19 @@
           ),
       ).join('');
     const CE = [...document.querySelectorAll('.cedule')];
+    // vykresluje se jen kus cesty kolem chodce, zbytek by zbytečně zabíral paměť telefonu
+    const KUS = [...$('svet').children].filter((e) => !e.classList.contains('zem')).map((e) => [e, parseFloat(e.style.left), true]);
+    const okoli = (p) => {
+      const x = -p * 7200,
+        m = innerWidth * (innerWidth < 821 ? 1.15 : 0.8) + 420;
+      for (const k of KUS) {
+        const v = Math.abs(k[1] - x) < m;
+        if (v !== k[2]) k[0].style.display = (k[2] = v) ? '' : 'none';
+      }
+    };
     let v = -1;
     const den = (p) => {
+      okoli(p);
       const d = 1 + p * 30;
       let i = 0;
       while (i < S.length - 1 && S[i + 1][0] <= d + 0.35) i++;
@@ -1098,14 +1131,10 @@
       HD = ['#264b2a', '#33602f', '#477138', '#5e8240', '#7c8f49', '#97944f', '#a07f3d', '#935f2d', '#7f4a24', '#b9ab92'];
     const kopec = `<div style="position:absolute;left:-45px;top:-300px;width:600px;height:600px;transform-style:preserve-3d;transform:translate3d(0,-90px,-70px) rotateX(90deg) scale3d(.29,.29,.34)">${TERRAIN.map(
       (p, i) =>
-        [
-          [i * 24 + 6, HD[i]],
-          [i * 24 + 15, HD[i]],
-          [i * 24 + 24, HC[i]],
-        ]
+        [...(MALY ? [] : [[i * 24 + 6, HD[i]]]), [i * 24 + 15, HD[i]], [i * 24 + 24, HC[i]]]
           .map(
-            ([z, c], k) =>
-              `<svg viewBox="0 0 600 600" style="position:absolute;inset:0;overflow:visible;transform:translateZ(${z}px)"><path d="${p}" fill="${c}"/>${k === 2 && TRAIL[i] ? `<path d="${TRAIL[i]}" fill="none" stroke="#fff" stroke-width="12"/><path d="${TRAIL[i]}" fill="none" stroke="#e02a1f" stroke-width="6"/>` : ''}</svg>`,
+            ([z, c]) =>
+              `<svg viewBox="${OBRYS[i].join(' ')}" style="position:absolute;left:${OBRYS[i][0]}px;top:${OBRYS[i][1]}px;width:${OBRYS[i][2]}px;height:${OBRYS[i][3]}px;overflow:visible;transform:translateZ(${z}px)"><path d="${p}" fill="${c}"/>${c === HC[i] && TRAIL[i] ? `<path d="${TRAIL[i]}" fill="none" stroke="#fff" stroke-width="12"/><path d="${TRAIL[i]}" fill="none" stroke="#e02a1f" stroke-width="6"/>` : ''}</svg>`,
           )
           .join(''),
     ).join('')}</div>`;
@@ -1461,7 +1490,7 @@
       st = m.style;
     let U;
     const zmer = () => {
-      const k = [...m.querySelectorAll('svg>path:first-child')].filter((_, i) => i % 5 == 4),
+      const k = m.querySelectorAll('.vrch>path:first-child'),
         L = [...k, ...m.querySelectorAll('.pin b')],
         o = O.getBoundingClientRect();
       U = L.map(() => [1e9, 1e9, -1e9, -1e9]);
@@ -1587,6 +1616,11 @@
     ).observe(sc);
   }
   // scény mimo obrazovku prohlížeč nevykresluje
-  const io = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle('mimo', !e.isIntersecting)), { rootMargin: '35%' });
-  document.querySelectorAll('.kraj,.stage,.vejir,#kontakt .scena').forEach((x) => io.observe(x));
+  const io = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle('mimo', !e.isIntersecting)), {
+    rootMargin: MALY ? '8%' : '35%',
+  });
+  document.querySelectorAll('.kraj,.stage,.vejir,.stul,#kontakt .scena').forEach((x) => {
+    x.classList.add('mimo');
+    io.observe(x);
+  });
 }
