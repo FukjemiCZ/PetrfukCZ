@@ -152,13 +152,33 @@ const RACES = [
   { n: 'Kotáry', k: '83', km: 83.0, up: 0, t: '33:48:00', d: '21.8.2020', y: 2020, reel: '' },
   { n: 'Krajem břidlice', k: '82', km: 82.0, up: 0, t: '35:56:04', d: '31.7.2020', y: 2020, reel: '' },
 ];
+// firma, pozice, období, úvod, nástroje a nepovinně podrobný popis po bodech
 const JOBS = [
   [
     'Cloud4com',
-    'Product Owner, IaaS/PaaS portál',
+    'Product Owner | Cloud Platform (IaaS/PaaS)',
     'červen 2025 – současnost',
-    'Multi-tenant portál: uživatelské API, kultivace release procesu a nové služby včetně GPUaaS a MODELaaS.',
-    ['Productboard', 'Miro', 'Jira', 'Redmine', 'OpenAPI', 'Grafana'],
+    'Rozvíjím multi-tenant cloudovou platformu pro firemní zákazníky. Propojuji produktové cíle s technickou realizací napříč vývojem, DevOps a provozem — od priorit a API kontraktů po migrace, releasy a připravenost služeb na produkční provoz.',
+    ['Jira', 'Redmine', 'Productboard', 'Miro', 'OpenAPI', 'Grafana', 'Apache CloudStack', 'KVM', 'VMware', 'Kubernetes'],
+    [
+      [
+        'Produktové řízení',
+        'Tvorba a prioritizace backlogu, plánování sprintů s FE/BE a DevOps, koordinace závislostí a sledování milníků.',
+      ],
+      [
+        'Cloudová transformace',
+        'Produktové vedení přechodu zákazníků z VMware na Apache CloudStack/KVM; koordinace migračního procesu, síťových závislostí a provozní připravenosti.',
+      ],
+      [
+        'API a integrace',
+        'Rozvoj zákaznického Public API a integrací platformy; práce na návrhu rozhraní, kompatibilitě, verzování a srozumitelných chybových stavech.',
+      ],
+      ['Platformní služby', 'Koordinace rozvoje Virtixu, migračního vRouteru a integrace Synkr v návaznosti na cloudovou infrastrukturu.'],
+      [
+        'Dodávka a kvalita',
+        'Spolupráce na end-to-end testování, stabilizaci platformy a přípravě produkčních releasů; slaďování požadavků vývoje, DevOps a provozu.',
+      ],
+    ],
   ],
   [
     'Cloud4com',

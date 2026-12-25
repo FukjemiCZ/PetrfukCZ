@@ -2570,3 +2570,96 @@ h2 {
     max-width: calc(100vw - 40px);
   }
 }
+
+/* podrobný popis pozice */
+#popis {
+  position: absolute;
+  z-index: 5;
+  right: max(20px, 50vw - 620px);
+  top: 40px;
+}
+#popis[hidden] {
+  display: none;
+}
+#detail {
+  width: min(780px, 100vw - 32px);
+  max-height: min(86vh, 900px);
+  padding: 30px 34px 34px;
+  border: 0;
+  border-radius: 6px;
+  background: #fffbe9;
+  color: #141414;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 18px;
+  line-height: 1.5;
+}
+#detail::backdrop {
+  background: #141414b3;
+}
+#detail form {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: 0 0 8px 16px;
+}
+#detail .tl {
+  background: #141414;
+  color: #fffbe9;
+}
+#detail h2 {
+  font-size: 34px;
+}
+#detail h3 {
+  font-size: 19px;
+  margin: 22px 0 10px;
+}
+#detail p {
+  margin-top: 12px;
+}
+#detail .v {
+  color: #cf2c19;
+  font-weight: 700;
+  margin-top: 8px;
+}
+#detail .ro {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+#detail .body {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+#detail .chips li {
+  background: #a8ecc6;
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  #detail {
+    padding: 20px;
+    font-size: 17px;
+  }
+}
+@media (max-width: 820px) {
+  #popis {
+    left: 20px;
+    right: auto;
+    top: calc(56% + 215px);
+  }
+  #prace .tit .det .chips {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #popis {
+    top: calc(56% + 98px);
+  }
+  #prace .tit .det p + p {
+    display: none;
+  }
+}

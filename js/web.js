@@ -676,7 +676,7 @@
           210,
           190,
           130,
-          `${[0, 1, 2, 3, 4].map((i) => `<path d="M${40 + i * 28} 0V130" stroke="#ffc53d" stroke-width="9"/>`).join('')}<rect x="14" y="16" width="162" height="98" rx="8" fill="#0c7a62" ${E}/><text x="95" y="82" text-anchor="middle" font-family="Alfa Slab One" font-size="46" fill="#fffbe9">GPU</text>`,
+          `${[0, 1, 2, 3, 4].map((i) => `<path d="M${40 + i * 28} 0V130" stroke="#ffc53d" stroke-width="9"/>`).join('')}<rect x="14" y="16" width="162" height="98" rx="8" fill="#0c7a62" ${E}/><text x="95" y="82" text-anchor="middle" font-family="Alfa Slab One" font-size="46" fill="#fffbe9">API</text>`,
         ),
       mrak(110, -180, 190, '#ffc53d') +
         mrak(330, -140, 160, '#a8ecc6') +
@@ -839,7 +839,7 @@
     ];
 
     const zkr = [
-      'Cloud4com, portál',
+      'Cloud4com, platforma',
       'Cloud4com, cloud',
       'České Radiokomunikace',
       'Livesport',
@@ -862,11 +862,28 @@
         .join('') +
       S.map((s, k) => `<div class="vyjev" style="--k:${k}">${s}</div>`).join('');
     $('tit').innerHTML =
-      JOBS.map((j, k) => `<div style="--k:${k}"><h3>${j[0]}</h3><p><b>${j[1]}</b>, ${j[2]}</p><p>${j[3]}</p>${chips(j)}</div>`).join('') +
-      `<div style="--k:9">${EDU.map((e) => `<p><b>${e[0]}</b><br>${e[1]}, ${e[2]}</p>`).join('')}</div>`;
+      JOBS.map(
+        (j, k) =>
+          `<div class="${j[5] ? 'det' : ''}" style="--k:${k}"><h3>${j[0]}</h3><p><b>${j[1]}</b>, ${j[2]}</p><p>${j[3]}</p>${chips(j)}</div>`,
+      ).join('') + `<div style="--k:9">${EDU.map((e) => `<p><b>${e[0]}</b><br>${e[1]}, ${e[2]}</p>`).join('')}</div>`;
     $('edu').innerHTML =
-      `<ul>${JOBS.map((j) => `<li><b>${j[0]}</b>, ${j[1]}, ${j[2]}. ${j[3]} ${j[4].join(', ')}</li>`).join('')}${EDU.map((e) => `<li><b>${e[0]}</b>, ${e[1]}, ${e[2]}</li>`).join('')}</ul>`;
+      `<ul>${JOBS.map((j) => `<li><b>${j[0]}</b>, ${j[1]}, ${j[2]}. ${j[3]} ${(j[5] || []).map((b) => `<b>${b[0]}:</b> ${b[1]}`).join(' ')} ${j[4].join(', ')}</li>`).join('')}${EDU.map((e) => `<li><b>${e[0]}</b>, ${e[1]}, ${e[2]}</li>`).join('')}</ul>`;
     $('zal').innerHTML = zkr.map((t) => `<button>${t}</button>`).join('');
+    // podrobný popis pozice v dialogu, tlačítko je vidět jen u pozic, které ho mají
+    const DET = $('detail'),
+      POP = $('popis');
+    let kap = 0;
+    POP.onclick = () => {
+      const j = JOBS[kap];
+      DET.querySelector('div').innerHTML =
+        `<h2 id="dnad">${j[0]}</h2><p class="v">${j[2]}</p><p class="ro">${j[1]}</p><p>${j[3]}</p>` +
+        `<ul class="body">${j[5].map((b) => `<li><b>${b[0]}:</b> ${b[1]}</li>`).join('')}</ul><h3>Nástroje a technologie</h3>${chips(j)}`;
+      DET.showModal();
+      DET.scrollTop = 0;
+    };
+    DET.onclick = (e) => {
+      if (e.target === DET) DET.close();
+    };
     const ZB = [...$('zal').children],
       P = $('prace'),
       VY = [...document.querySelectorAll('#obsah .vyjev')],
@@ -881,7 +898,8 @@
         u = Math.max(-1, Math.min(1, (q0 - f) * 2)),
         q = f + ((Math.sign(u) * Math.max(0, Math.abs(u) - 0.42)) / 0.58) * 0.5;
       P.style.setProperty('--q', q.toFixed(4));
-      const i = Math.round(q);
+      const i = (kap = Math.round(q));
+      POP.hidden = !JOBS[i]?.[5];
       ZB.forEach((z, k) => (k === i ? z.setAttribute('aria-current', 'true') : z.removeAttribute('aria-current')));
       VY.forEach((v, k) => (v.style.display = Math.abs(q - k) < 0.6 ? '' : 'none'));
       LI.forEach((l, k) => (l.style.visibility = k > q + 1.2 || k < q - 2.2 ? 'hidden' : ''));
