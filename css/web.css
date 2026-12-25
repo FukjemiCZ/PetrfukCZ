@@ -901,10 +901,12 @@ h2 {
   background: linear-gradient(270deg, #d9cfc4, var(--pap) 13%);
 }
 #prace .list {
+  /* list dopadne dřív, než se nad ním začne zvedat nový obrázek */
+  --t: clamp(0, (var(--q) - var(--k) - 0.08) * 1.8, 1);
   position: absolute;
   transform-style: preserve-3d;
-  transform: translateZ(calc((var(--N) - var(--k)) * 1.5px + clamp(0, var(--q) - var(--k), 1) * (var(--k) * 2 - var(--N)) * 1.5px))
-    rotateY(calc(clamp(0, var(--q) - var(--k), 1) * -180deg));
+  transform: translateZ(calc((var(--N) - var(--k)) * 1.5px + var(--t) * (var(--k) * 2 - var(--N)) * 1.5px))
+    rotateY(calc((var(--t) - 1) * 180deg));
 }
 #prace .list .str.l {
   left: 0;
@@ -943,7 +945,7 @@ h2 {
   transform-style: preserve-3d;
   transform: translateZ(8px);
   --x: calc(var(--q) - var(--k));
-  --u: clamp(0, 1 - (max(var(--x), 0 - var(--x)) - 0.16) * 3.6, 1);
+  --u: clamp(0, 1 - (max(var(--x), 0 - var(--x)) - 0.08) * 3.6, 1);
   opacity: clamp(0, var(--u) * 30, 1);
 }
 #prace .dil {

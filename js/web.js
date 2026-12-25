@@ -944,10 +944,11 @@
         `<h2>Škola</h2><ul class="sk">${EDU.map((e) => `<li><b>${e[0]}</b>${e[1]}<br><span>${e[2]}</span></li>`).join('')}</ul>`,
       ],
       N = L.length;
+    // kniha je psaná od školy po dnešek a otevírá se na konci, do minulosti se tedy listuje zpátky, zleva doprava
     $('obsah').innerHTML =
-      `<div class="des"></div><div class="str l">${L[0]}</div><div class="str p" style="transform:translateZ(-1px)"></div>` +
+      `<div class="des"></div><div class="str l">${L[N - 1]}</div><div class="str p" style="transform:translateZ(-1px)"></div>` +
       Array.from({ length: N - 1 }, (_, i) => N - 2 - i)
-        .map((k) => `<div class="list" style="--k:${k}"><div class="str p"></div><div class="str l">${L[k + 1]}</div></div>`)
+        .map((k) => `<div class="list" style="--k:${k}"><div class="str p"></div><div class="str l">${L[k]}</div></div>`)
         .join('') +
       S.map((s, k) => `<div class="vyjev" style="--k:${k}">${s}</div>`).join('');
     $('tit').innerHTML =
