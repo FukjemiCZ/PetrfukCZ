@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Petr Fuk</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v5.13.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet"
+        type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Core theme CSS (includes Bootstrap) -->
+    <link href="css/styles.css" rel="stylesheet" />
+    <!-- Books theme CSS -->
+    <link href="css/books.css" rel="stylesheet" />
+    <!-- Chip theme CSS -->
+    <link href="css/chip.css" rel="stylesheet" />
+    <!-- Table theme CSS -->
+    <link href="css/table.css" rel="stylesheet" />
+    <!-- Cards theme CSS -->
+    <link href="css/dog-cards.css" rel="stylesheet" />
+    <!-- Print theme CSS -->
+    <link href="css/print.css" rel="stylesheet" />
+    <style>
+        /* drobný styling pro e-mail v hlavičce obsahu */
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            word-break: break-word;
+        }
+
+        .email-link i {
+            font-size: 0.95em;
+        }
+
+        /* Minimalistický toggle pro 1000 Miles */
+        #thousand-miles-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: block !important;
+        }
+
+        .toggle-button {
+            width: 70px !important;
+            height: 70px !important;
+            border-radius: 12px !important;
+            background-color: #2c3e50 !important;
+            border: none !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+            padding: 8px !important;
+        }
+
+        .toggle-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .toggle-button img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+        }
+
+        /* Tmavé pozadí za logem v sekci */
+        .logo-dark-box {
+            width: 140px;
+            height: 140px;
+            background-color: #2c3e50;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .logo-dark-box img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+        <a class="navbar-brand js-scroll-trigger" href="#page-top">
+            <span class="d-block d-lg-none">Petr Fuk</span>
+            <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2"
+                    src="assets/img/profile.jpg" alt="" /></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span
+                class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">Kontakt</a></li>
+                <!--<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#interests">Život offline</a></li>-->
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#Dogtrekking">Dogtrekking</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Pracovní zkušenosti</a>
+                </li>
+                <!-- <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#fuckups">Fuck-ups</a></li> -->
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Vzdělání</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" id="printButton">Print</a></li>
+                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="https://code.fukjemi.cz">Referral
+                        code</a></li>
+                <!--<li class="nav-item"><a class="nav-link js-scroll-trigger" href="#books">To si přečti</a></li>-->
+            </ul>
+        </div>
+    </nav>
+    <!-- 1000 Miles Toggle Button -->
+    <div id="thousand-miles-toggle">
+        <a href="https://1000.fukjemi.cz/" target="blank" class="toggle-button" title="1000 Miles - 5.7.2026">
+            <img src="assets/img/logo-color.svg" alt="1000 Miles">
+        </a>
+    </div>
+
+    <!-- Page Content-->
+    <div class="container-fluid p-0">
+        <!-- About-->
+        <section class="resume-section" id="about">
+            <div class="resume-section-content">
+                <h1 class="mb-0">
+                    Petr
+                    <span class="text-primary">Fuk</span>
+                </h1>
+                <div class="subheading mb-3">
+                    Dogtrekkař a <span class="text-primary">DevOps</span>ák
+                </div>
+                <div class="subheading mb-4">
+                    personal best ·
+                    <span class="text-primary">80 km </span><span>· 14:54:00</span>
+                </div>
+
+                <!-- >>> Dynamický e-mail – vložený přímo pod osobními údaji <<< -->
+                <div class="subheading mb-5">
+                    <a id="dynamicEmail" class="email-link" href="mailto:mail@fukjemi.cz" aria-label="Napsat e-mail">
+                        <i class="fas fa-envelope"></i>
+                        <span class="email-text">mail@fukjemi.cz</span>
+                    </a>
+                </div>
+                <!-- ^^^ Dynamický e-mail ^^^ -->
+
+                <p class="lead mb-5"></p>
+                <div class="qrcode">
+                    <div class="qrcode-item">
+                        <img src="assets/img/petrfuk-qrcode.png" alt="PetrFuk.cz QR Code" width="100">
+                        <p class="qrcode-label">PetrFuk.cz</p>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a class="social-icon" target="_newtab" href="https://github.com/FukjemiCZ"><i
+                            class="fab fa-github"></i></a>
+                    <a class="social-icon" target="_newtab" href="https://cz.linkedin.com/in/petrfuk"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="social-icon" target="_newtab" href="https://www.instagram.com/petr_fukjemi"><i
+                            class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </section>
+        <hr class="m-0" />
+        <!-- Major Challenges-->
+        <section class="resume-section" id="major-challenges">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Velké akce</h2>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">1000 Miles</h3>
+                        <div class="subheading mb-3">Extrémní závod přes Českou republiku a Slovensko</div>
+                        <p>Non-stop ultra vzdálenostní závod pro všechny pohybující se vlastní silou – cyklisty, běžce, chodce, koloběžkáře a další. Absolutní výzva překonávající fyzické i mentální limity.</p>
+                        <p><strong>Datum:</strong> 5. července 2026</p>
+                    </div>
+                    <div class="flex-shrink-0 text-center" style="margin-left: 2rem;">
+                        <a href="https://1000.fukjemi.cz/" target="blank" class="logo-dark-box">
+                            <img src="assets/img/logo-color.svg" alt="1000 Miles">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr class="m-0" />
+        <!-- Interests
+        <section class="resume-section" id="interests">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Život offline</h2>
+                <p>..hrál jsem basket. Rád se pohnu, zkouším různé kolektivní sporty například canicross. Občas
+                    jdu na delší procházku, osobní rekord mám zatím jen 90km/den. Jo a účastním se týmové verze
+                    ultramaratonu, říká se tomu <a href="#Dogtrekking">dogtrekking</a>.</p>
+                <p class="mb-0">Rád si zahraju deskovky, nebo pomáhám s organizací <a
+                        href="http://edenium.stop-time.org/" target="_newtab">Edenium</a></p>
+            </div>
+        </section>
+        <hr class="m-0" />
+    -->
+        <!-- Dogtrekking-->
+        <section class="resume-section" id="Dogtrekking">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Dogtrekking</h2>
+                <div class="dog-cards-container">
+                    <div class="dog-card">
+                        <h4>Trailová tlapka</h4>
+                        <div class="distance">68,5 km</div>
+                        <div class="info">Převýšení: 1678 m</div>
+                        <div class="info">Čas: 15:38:00</div>
+                        <div class="info">22.08.2025</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Valašská vlčica</h4>
+                        <div class="distance">80 km</div>
+                        <div class="info">Převýšení: 1179 m</div>
+                        <div class="info">Čas: 14:54:00</div>
+                        <div class="info">26.10.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Fryštácký Dogtrekking</h4>
+                        <div class="distance">86 km</div>
+                        <div class="info">Převýšení: 3044 m</div>
+                        <div class="info">Čas: 29:50:37</div>
+                        <div class="info">6.9.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>V srdci Česka</h4>
+                        <div class="distance">100,5 km</div>
+                        <div class="info">Převýšení: 1971 m</div>
+                        <div class="info">Čas: 22:45:10</div>
+                        <div class="info">31.5.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Po stopách Rudolfa II. s Aikem</h4>
+                        <div class="distance">91,2 km</div>
+                        <div class="info">Převýšení: 1490 m</div>
+                        <div class="info">Čas: 33:50:01</div>
+                        <div class="info">10.5.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Krušnohorský dogtrekking</h4>
+                        <div class="distance">92,0 km</div>
+                        <div class="info">Převýšení: 1655 m</div>
+                        <div class="info">Čas: 29:17:00</div>
+                        <div class="info">26.4.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Šlapanický dogtrekking</h4>
+                        <div class="distance">96,3 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/C5sw7VBrEba/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 2005 m</div>
+                        <div class="info">Čas: 23:11:06</div>
+                        <div class="info">12.4.2024</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Zde jsou lvi</h4>
+                        <div class="distance">81,5 km</div>
+                        <div class="info">Převýšení: 1489 m</div>
+                        <div class="info">Čas: 16:28:00</div>
+                        <div class="info">29.3.2024</div>
+                    </div>
+
+                    <div class="dog-card">
+                        <h4>Montnegre - dogtrekking</h4>
+                        <div class="distance">60 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 13:07:00</div>
+                        <div class="info">9.12.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Dogtrekking Bílé Karpaty</h4>
+                        <div class="distance">96,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/Cycx_ksoDEf/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 3029 m</div>
+                        <div class="info">Čas: 27:49:49</div>
+                        <div class="info">13.10.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Valašská Vlčica - Memoriál Alči Veselé</h4>
+                        <div class="distance">88,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/Cx3rhQ8LDzs/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 2677 m</div>
+                        <div class="info">Čas: 23:35:00</div>
+                        <div class="info">29.9.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>DT Košťálov, Podkrkonošským podhůřím</h4>
+                        <div class="distance">86,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CxlOzXjIK-f/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 2650 m</div>
+                        <div class="info">Čas: 29:23:00</div>
+                        <div class="info">15.9.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Stopou strejdy Šeráka</h4>
+                        <div class="distance">101 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CuxY4nJuxVH/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 4249 m</div>
+                        <div class="info">Čas: 39:41:00</div>
+                        <div class="info">14.7.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>V srdci Česka</h4>
+                        <div class="distance">92 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/Cs9MSrYIjIL/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 1563 m</div>
+                        <div class="info">Čas: 19:52:00</div>
+                        <div class="info">26.5.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Po stopách Rudolfa II. s Aikem</h4>
+                        <div class="distance">81,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CsLKkn6os5Q/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 700 m</div>
+                        <div class="info">Čas: 15:21:00</div>
+                        <div class="info">12.5.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Krušnohorský dogtrekking</h4>
+                        <div class="distance">90 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/Crtp388smPQ/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 2333 m</div>
+                        <div class="info">Čas: 26:44:00</div>
+                        <div class="info">29.4.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Šlapanický dogtrekking</h4>
+                        <div class="distance">86 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CrEAgDoocNk/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 1868 m</div>
+                        <div class="info">Čas: 22:46:57</div>
+                        <div class="info">14.4.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Dogtrekking Erzgebirge</h4>
+                        <div class="distance">83,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CqiYz8Yj58I/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 2173 m</div>
+                        <div class="info">Čas: 30:03:00</div>
+                        <div class="info">1.4.2023</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Pražský Kelt</h4>
+                        <div class="distance">103,1 km</div>
+                        <div class="info">Převýšení: 1736 m</div>
+                        <div class="info">Čas: DNF</div>
+                        <div class="info">14.10.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Zde jsou lvi</h4>
+                        <div class="distance">81,5 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/Cso4OqytRTb/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 1260 m</div>
+                        <div class="info">Čas: 17:24:00</div>
+                        <div class="info">16.9.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Fryštácký dogtrekking</h4>
+                        <div class="distance">84 km</div>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CiYBCRtjYMf/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="info">Převýšení: 3178 m</div>
+                        <div class="info">Čas: 32:29:00</div>
+                        <div class="info">2.9.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Valašská Vlčica "na Donbas"</h4>
+                        <div class="distance">112 km</div>
+                        <div class="info">Převýšení: 1412 m</div>
+                        <div class="info">Čas: 38:06:00</div>
+                        <div class="info">12.8.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>DT Krajem břidlice</h4>
+                        <div class="distance">88 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 23:58:00</div>
+                        <div class="info">29.7.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Po stopách Rudolfa II. s Aikem</h4>
+                        <div class="distance">91 km</div>
+                        <div class="info">Převýšení: 575 m</div>
+                        <div class="info">Čas: 23:33:00</div>
+                        <div class="info">13.5.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Krušnohorský dogtrekking</h4>
+                        <div class="distance">100 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 34:26:00</div>
+                        <div class="info">29.4.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>DOGTREKKING ŠLAPANICKÝ VLK</h4>
+                        <div class="info"><a
+                                href="https://www.instagram.com/reel/CcLLktkjq2j/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA=="
+                                target="blank">Reel</a></div>
+                        <div class="distance">97 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 33:17:00</div>
+                        <div class="info">8.4.2022</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>ZDE JSOU LVI</h4>
+                        <div class="distance">80+ km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 35:56:00</div>
+                        <div class="info">1.10.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Šlapanický dogtrekking</h4>
+                        <div class="distance">80+ km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 35:06:00</div>
+                        <div class="info">17.9.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Fryštácký dogtrekking</h4>
+                        <div class="distance">45 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 10:41:54</div>
+                        <div class="info">2.9.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>STOPOU STREJDY ŠERÁKA</h4>
+                        <div class="distance">98 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: DNF</div>
+                        <div class="info">16.7.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Po stopách Rudolfa II</h4>
+                        <div class="distance">90 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 27:38:00</div>
+                        <div class="info">18.6.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>STÍNEM BESKYDSKÉHO RYSA</h4>
+                        <div class="distance">100 km</div>
+                        <div class="info">Převýšení: 2023 m</div>
+                        <div class="info">Čas: DNF</div>
+                        <div class="info">4.6.2021</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Kotáry</h4>
+                        <div class="distance">83 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 33:48:00</div>
+                        <div class="info">21.8.2020</div>
+                    </div>
+                    <div class="dog-card">
+                        <h4>Krajem břidlice</h4>
+                        <div class="distance">82 km</div>
+                        <div class="info">Převýšení: 0 m</div>
+                        <div class="info">Čas: 35:56:04</div>
+                        <div class="info">31.7.2020</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr class="m-0" />
+        <!-- Experience-->
+        <section class="resume-section" id="experience">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Pracovní zkušenosti</h2>
+                <!-- Cloud4com Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Cloud4com s.r.o.</h3>
+                        <div class="subheading mb-3">Product Owner – IaaS/PaaS portál</div>
+                        <p>Červen 2025 – současnost</p>
+                        <p>Product Owner pro multi-tenant IaaS/PaaS portál. Modernizace produktu se zaměřením
+                            na posílení uživatelského API, kultivaci release procesu a rozšiřování služeb.</p>
+                        <p>Odpovědnosti:</p>
+                        <ul>
+                            <li>Backlog & plánování: společné sprinty s FE/BE/DevOps, řízení
+                                závislostí, prioritizace a hlídání milníků.</li>
+                            <li>API & integrace: definice rozhraní pro zákazníky/partnery, verzování a
+                                kompatibilita.
+                            </li>
+                            <li>Release & kvalita: zlepšování DevOps release cyklu.</li>
+                            <li>Nové funkcionality: GPUaaS &amp; MODELaaS –
+                                samoobslužný portál pro pronájem a správu výkonných GPU pro LLM/inference, od zadání po
+                                realizaci.</li>
+                            <li>Stakeholdeři & discovery: převod požadavků do technických specifikací a akceptačních
+                                kritérií; tvorba a údržba
+                                roadmapy.</li>
+                        </ul>
+                        <div> <span class="chip">Productboard</span> <span class="chip">Miro</span> <span
+                                class="chip">Jira</span> <span class="chip">Redmine</span> <span
+                                class="chip">OpenAPI</span> <span class="chip">Grafana</span> </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Červen 2025 – současnost</span></div>
+                </div>
+                <hr>
+
+                <!-- CRA Experience (předchozí role) -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Cloud4com s.r.o.</h3>
+                        <div class="subheading mb-3">Architekt kontejnerové virtualizace</div>
+                        <p>leden 2025 – květen 2025</p>
+                        <p>Navrhoval a provozoval jsem Kubernetes clustery nad <strong>VMware Container Service
+                                Extension (CSE)</strong> ve
+                            <strong>vCloud Director</strong>, poskytované jako <strong>Cluster-as-a-Service
+                                (CaaS)</strong>. Úvazek byl v lednu 2025 převeden z Cloud4com.
+                        </p>
+
+                        <p>Odpovědnosti:</p>
+                        <ul>
+                            <li>Návrh referenční architektury CaaS (síť, storage, image registry, RBAC) a provozních
+                                standardů.</li>
+                            <li>Provisioning a lifecycle management K8s přes CSE/vCloud Director (šablony, vytváření,
+                                upgrade, škálování).</li>
+                            <li>Podpora zákazníkům a trubleshooting provozních problémů.</li>
+                            <li>Migrace Kubernetes clusterů do CSE.</li>
+                            <li>Automatizace opakovaných úloh (Ansible/Terraform) a základní integrace do procesů
+                                podpory.</li>
+                            <li>Bezpečnost a izolace tenantů (NSX-T segmentace, certifikáty, aktualizace komponent).
+                            </li>
+                        </ul>
+
+                        <div>
+                            <span class="chip">VMware CSE</span>
+                            <span class="chip">vCloud Director</span>
+                            <span class="chip">vSphere</span>
+                            <span class="chip">Kubernetes (K8s)</span>
+                            <span class="chip">NSX-T</span>
+                            <span class="chip">CSI / Storage</span>
+                            <span class="chip">Ingress</span>
+                            <span class="chip">Prometheus</span>
+                            <span class="chip">Grafana</span>
+                            <span class="chip">Ansible</span>
+                            <span class="chip">Terraform</span>
+                            <span class="chip">GitLab CI/CD</span>
+                            <span class="chip">CaaS</span>
+                            <span class="chip">RBAC</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Leden 2025 - Květen 2025</span></div>
+                </div>
+
+                <hr>
+
+                <!-- CRA Experience (předchozí role) -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">České Radiokomunikace a.s.</h3>
+                        <div class="subheading mb-3">Architekt kontejnerové virtualizace</div>
+                        <p>Září 2024 – Prosinec 2024</p>
+                        <p>Navrhoval a provozoval jsem Kubernetes clustery nad <strong>VMware Container Service
+                                Extension (CSE)</strong> ve
+                            <strong>vCloud Director</strong>, poskytované jako <strong>Cluster-as-a-Service
+                                (CaaS)</strong>. Úvazek byl v lednu 2025 převeden do Cloud4com.
+                        </p>
+
+                        <p>Odpovědnosti:</p>
+                        <ul>
+                            <li>Návrh referenční architektury CaaS (síť, storage, image registry, RBAC) a provozních
+                                standardů.</li>
+                            <li>Provisioning a lifecycle management K8s přes CSE/vCloud Director (šablony, vytváření,
+                                upgrade, škálování).</li>
+                            <li>Podpora zákazníkům a trubleshooting provozních problémů.</li>
+                            <li>Migrace Kubernetes clusterů do CSE.</li>
+                            <li>Automatizace opakovaných úloh (Ansible/Terraform) a základní integrace do procesů
+                                podpory.</li>
+                            <li>Bezpečnost a izolace tenantů (NSX-T segmentace, certifikáty, aktualizace komponent).
+                            </li>
+                        </ul>
+
+                        <div>
+                            <span class="chip">VMware CSE</span>
+                            <span class="chip">vCloud Director</span>
+                            <span class="chip">vSphere</span>
+                            <span class="chip">Kubernetes (K8s)</span>
+                            <span class="chip">NSX-T</span>
+                            <span class="chip">CSI / Storage</span>
+                            <span class="chip">Ingress</span>
+                            <span class="chip">Prometheus</span>
+                            <span class="chip">Grafana</span>
+                            <span class="chip">Ansible</span>
+                            <span class="chip">Terraform</span>
+                            <span class="chip">GitLab CI/CD</span>
+                            <span class="chip">CaaS</span>
+                            <span class="chip">RBAC</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Září 2024 - Prosinec 2024</span></div>
+                </div>
+
+                <hr>
+
+                <!-- Livesport Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Livesport s.r.o.</h3>
+                        <div class="subheading mb-3">Systémový specialista</div>
+                        <p>Září 2020 – Září 2024</p>
+                        <p>Spravuji a provozuji interní nástroje v on-prem i v cloudu a to primárně v Kubernetes (k8s).
+                        </p>
+                        <p>Řešil jsem technické zavedení nástrojů do firmy, což nejčastěji obsahovalo:</p>
+                        <ul>
+                            <li>Poznání business case a zadání</li>
+                            <li>Sběr požadavků od potencionálních uživatelů systému</li>
+                            <li>Pomoc s výběrem nástroje a dodavatele</li>
+                            <li>Poznání systému a následná implementace v kooperaci s dodavatelem</li>
+                            <li>Návrh integrací s ostatními interními systémy a vyhodnocení proveditelnosti</li>
+                            <li>Zajistil jsem backup a disaster recovery proces</li>
+                            <li>Staral se o dlouhodobý provoz a správu</li>
+                        </ul>
+                        <p>V Ops části jsem:</p>
+                        <ul>
+                            <li>Migroval aplikace z Dockeru do k8s i mezi datacentry s důrazem na minimalizaci výpadku
+                            </li>
+                            <li>Zjednodušoval deploymenty směrem k uživatelské samoobsluze</li>
+                            <li>Používám Ansible, Bash, Gitlab CI/CD, Helm</li>
+                        </ul>
+                        <p>V produktové části jsem se staral o interní vývoj identity management systému:</p>
+                        <ul>
+                            <li>Definoval jsem funkční požadavky</li>
+                            <li>Aktivně pracoval na návrhu architektury řešení</li>
+                            <li>Vyhodnocoval prioritu a proveditelnost jednotlivých funkcí</li>
+                            <li>Staral se o integrace s ostatními systémy (Keycloak, LDAP, G-Workspace, MsOffice,
+                                Gitlab, Github, HiBob, ...)</li>
+                            <li>Upravoval a snažil se vylepšit onboarding a off-boarding procesy</li>
+                            <li>Řešil jsem akceptační testování</li>
+                            <li>Garantoval kvalitu dat</li>
+                        </ul>
+                        <p>Nejvíc mne na práci baví kombinace Produktového Ownera a DevOps specialisty.</p>
+                        <div>
+                            <span class="chip">Analýza požadavků</span>
+                            <span class="chip">DevOps</span>
+                            <span class="chip">Kubernetes (k8s)</span>
+                            <span class="chip">Docker</span>
+                            <span class="chip">Ansible</span>
+                            <span class="chip">Bash</span>
+                            <span class="chip">GitLab CI/CD</span>
+                            <span class="chip">Helm</span>
+                            <span class="chip">Keycloak</span>
+                            <span class="chip">LDAP</span>
+                            <span class="chip">G-Workspace</span>
+                            <span class="chip">MsOffice</span>
+                            <span class="chip">GitLab</span>
+                            <span class="chip">GitHub</span>
+                            <span class="chip">Grafana</span>
+                            <span class="chip">Vault</span>
+                            <span class="chip">ElasticSearch</span>
+                            <span class="chip">Logstash</span>
+                            <span class="chip">Kibana</span>
+                            <span class="chip">AWS</span>
+                            <span class="chip">Azure</span>
+                            <span class="chip">Google Cloud Platform (GCP)</span>
+                            <span class="chip">Integrace</span>
+                            <span class="chip">Product Management</span>
+                            <span class="chip">Identity Management</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Září 2020 - Září 2024</span></div>
+                </div>
+
+                <hr>
+
+                <!-- OSVČ Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">OSVČ</h3>
+                        <div class="subheading mb-3">Fukjemi.cz</div>
+                        <p>Březen 2017 – říjen 2020 · 3 roky 8 měsíců</p>
+                        <p>Každá výzva stojí za zvážení</p>
+                        <p>Hlavní oblasti:</p>
+                        <ul>
+                            <li>Analýza dat a reporting</li>
+                            <li>Přenos dat mezi informačními systémy</li>
+                            <li>Servis a instalace internetu</li>
+                        </ul>
+                        <p>Okrajově a kvalitně:</p>
+                        <ul>
+                            <li>Život zaměstnance ve firmě z pohledu IT procesů</li>
+                            <li>Tvorba a úpravy webových stránek a aplikací na míru</li>
+                        </ul>
+                        <div>
+                            <span class="chip">ELK - Elasticsearch, Logstash, Kibana</span>
+                            <span class="chip">MySQL</span>
+                            <span class="chip">Power Bi</span>
+                            <span class="chip">Windows servers</span>
+                            <span class="chip">Ubuntu</span>
+                            <span class="chip">Debian</span>
+                            <span class="chip">OBS Studio</span>
+                            <span class="chip">Rest API</span>
+                            <span class="chip">Postman</span>
+                            <span class="chip">SoftEther</span>
+                            <span class="chip">Mikrotik OS</span>
+                            <span class="chip">Analýza dat</span>
+                            <span class="chip">Reporting</span>
+                            <span class="chip">Servis</span>
+                            <span class="chip">Instalace internetu</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Březen 2017 - Říjen 2020</span></div>
+                </div>
+
+                <hr>
+
+                <!-- Consovenio Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">System Administrator</h3>
+                        <div class="subheading mb-3">Consovenio</div>
+                        <p>Listopad 2018 – leden 2020 · 1 rok 3 měsíce</p>
+                        <p>Správa infrastruktury</p>
+                        <div>
+                            <span class="chip">Ansible</span>
+                            <span class="chip">Server Linux</span>
+                            <span class="chip">Windows Server</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Listopad 2018 - Leden 2020</span></div>
+                </div>
+
+                <hr>
+
+                <!-- Kuboušek EU holding Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">IT System Administrator</h3>
+                        <div class="subheading mb-3">Kuboušek EU holding a. s.</div>
+                        <p>Srpen 2017 – listopad 2018 · 1 rok 4 měsíce</p>
+                        <p>IT support. Administrace a provoz interní sítě a koncových zařízení. Správa přístupů a rolí v
+                            systémech.</p>
+                        <div>
+                            <span class="chip">Powershell</span>
+                            <span class="chip">Active Directory</span>
+                            <span class="chip">Microsoft Exchange</span>
+                            <span class="chip">Hyper-V</span>
+                            <span class="chip">Veeam</span>
+                            <span class="chip">Nagios</span>
+                            <span class="chip">Network</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Srpen 2017 - Listopad 2018</span></div>
+                </div>
+
+                <hr>
+
+                <!-- Masarykův onkologický ústav Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Správce personální databáze</h3>
+                        <div class="subheading mb-3">Masarykův onkologický ústav</div>
+                        <p>Leden 2016 – červenec 2017 · 1 rok 7 měsíců</p>
+                        <ul>
+                            <li>Správa personálního systému Vema</li>
+                            <li>Zpracování dat ze systémů</li>
+                            <li>Metodická pomoc se zadáváním a validací dat</li>
+                            <li>Správa plánovacího sw ShiftMaster</li>
+                            <li>Správa lokalizačního sw Ekahau</li>
+                            <li>Automatizace a validace dat pro export do IDM</li>
+                        </ul>
+                        <div>
+                            <span class="chip">Personální systém Vema</span>
+                            <span class="chip">ShiftMaster</span>
+                            <span class="chip">Ekahau</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Leden 2016 - Červenec 2017</span></div>
+                </div>
+                <hr>
+
+                <!-- Dům dětí a mládeže Experience -->
+                <div class="d-flex flex-column flex-md-row justify-content-between">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Dům dětí a mládeže</h3>
+                        <div class="subheading mb-3">Vedoucí zájmového kroužku - Lektor</div>
+                        <p>Září 2014 – červen 2016 · 1 rok 10 měsíců</p>
+                        <p>Vedení kroužku zaměřeného na počítačové dovednosti pro žáky základní školy. Učil jsem je
+                            základy tvorby webových stránek, programování v Kodu Game Lab a Imagine Logo, a praktické
+                            dovednosti jako řešení problémů s připojením k internetu a instalace operačních systémů.
+                            Diskutovali jsme o bezpečnosti na internetu a soukromí, prováděli experimenty s hardwarem a
+                            obnovou dat, a soutěžili ve vyhledávání informací online. Cílem bylo ukázat dětem, že
+                            počítače nejsou jen na hry, a rozvíjet jejich kritické myšlení a technické dovednosti.</p>
+                        <div>
+                            <span class="chip">Předávání znalostí na míru cílové skupiny</span>
+                            <span class="chip">Webové stránky</span>
+                            <span class="chip">Programování</span>
+                            <span class="chip">Bezpečnost na internetu</span>
+                            <span class="chip">Hardware</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Září 2014 - Červen 2016</span></div>
+                </div>
+            </div>
+        </section>
+        <hr class="m-0" />
+        <!-- Fuckups
+        <section class="resume-section" id="fuckups">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Fuck-ups</h2>
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <p>Baví mne zkoušet a poznávat nové věci, ale každý koníček má svou cenu. No, a není nic hezčího než možnost pochlubit se vlastními chybami. Přeci je nenechám ukryté před světem ve skříni hanby.</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Lego</h3>
+                        <div class="subheading mb-3">Leden 2023 - dnes</div>
+                        <p>Vzal jsem adekvátní množství peněz, o kterých vím, že mne nebolí, když o ně přijdu. Za ně jsem si koupil použité Lego. Jistě, na YouTube se s tím chlubí kdekdo. Jeden z mých tajných dětských snů stejně bylo stát se Lego baronem, mít prostě spoustu roztříděných kostiček, různých tvarů a velikostí.</p>
+                        <p>Během prvního dne vlastnictví x kilogramů Lega jsem si uvědomil, že je to blbost. Že jsem se zase jednou posral. Třídit Lego je fakt otrocká práce. Nevěřil jsem, kolik různých dílků může existovat. To jsem ze svých dětských let neznal.</p>
+                        <p>No nic jsem přece dospělý, mám rozum! Tak jsem koupil sety, že je zkusím roztřídit. Rozbalil jsem první a raději jsem jej složil podle plánku, byla to větší zábava.</p>
+                        <p><i>Vzhledem k tomu, že tento fuckup stále trvá, není zatím možné vyčíslit. Určitě to nebude tak zlé. Mám tu ovšem ideální příležitost pro Tebe. Do tohoto fuckupu se můžeš zapojit <a href="https://www.bazos.cz/hodnoceni.php?idmail=6854996&idphone=4587494&jmeno=Petr" target="_blank">Bazoš.cz</a> Neboj nic na Tobě nevidělám, prodávám to už teď se ztrátou jde o hračky, se kterými si nehraji.</i></p>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">~ 000 Kč</span></div>
+                </div>
+                <hr>
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">OSVČ</h3>
+                        <div class="subheading mb-3">Leden 2020 - Září 2020</div>
+                        <p>Nejdříve jsem vyhořel v zaměstnání, totálně jsem v něm přestal vidět smysl. Skoro ze dne na den. Tak jsem si řekl, že by mne něco do práce mělo donutit. Co třeba podnikat? Udělal jsem plán, nejdříve jsme zmapoval lokální trh. Věděl jsem jen kolik mám na to peněz.</p>
+                        <p>Mapování trhu jsem prováděl hezky v terénu a zapojoval jsem při tom zákazníkům internet. No, práce to byla náročná. Lézt po stožárech a střechách, jako je to paráda. Jde o skvělý aktivní odpočinek a spoustu zážitků. Byl jsi někdy na střeše paneláku, televizním vysílači, ve vodovodní věži? A co když spadnu? Ale živit se tím denně... Ráno vstát a vědět, že 2 hodiny na instalaci mi ve většině případů nestačí. Rád odvádím kvalitní práci, a bez praxe se ta práce odvádí pomalu. No, a moje ruce nejsou nejšikovnější, zato hlava ráda přemýšlí a vytváří scénáře, co by se mohlo posrat.</p>
+                        <p>Reálně se nic neposralo, prostě jsem to vzdal hned v první fázi. Pochopil jsem, že sám sebe na malé kousky nerozdělím a neprodám, že přesun mezi zákazníky stojí čas a peníze. Tak jsem dokončil závazky a vyhradil si zbývající peníze na dvou měsíční hlednání co možná nejzajímavější práce.</p>
+                        <p>Poučení jsou jednoduchá: Neprodávej sebe a své schopnosti, ale prodávej produkt. Vždy je možnost plánu B.</p>
+                        <p><i>Hodnota fuckupu, byla odhadnuta na základě rozdílu stavu účtu před podnikáním na plný úvazek a na konci podnikání na plný úvazek.</i></p>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary"> ~ 100 000 Kč</span></div>
+                </div>
+            </div>
+        </section>
+        <hr class="m-0" /> -->
+        <!-- Education-->
+        <section class="resume-section" id="education">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Vzdělání</h2>
+                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Střední odborná škola a střední odborné učiliště Jindřichův Hradec</h3>
+                        <div class="subheading mb-3">18-20-M/01 Informační technologie</div>
+                        <div>Ukončeno úspěšnou maturitní zkouškou</div>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Září 2011 - Červen 2015</span></div>
+                </div>
+                <hr>
+                <div class="d-flex flex-column flex-md-row justify-content-between">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Microsoft Studentské trenérské centrum</h3>
+                        <div class="subheading mb-3"></div>
+                        <p>Vzdělávací program firmy Microsoft, určený pro vybrané středoškolské studenty. Seznámení se
+                            serverovými aplikacemi společnosti Microsoft.</p>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Prosinec 2014 - Duben 2016</span></div>
+                </div>
+                <hr>
+                <div class="d-flex flex-column flex-md-row justify-content-between">
+                    <div class="flex-grow-1">
+                        <h3 class="mb-0">Vysoké učení technické v Brně</h3>
+                        <div class="subheading mb-3">Mikroelektronika a technologie</div>
+                        <p>Studium ukončeno po prvním semestru</p>
+                    </div>
+                    <div class="flex-shrink-0"><span class="text-primary">Září 2015 - Únor 2016</span></div>
+                </div>
+            </div>
+        </section>
+        <hr class="m-0" />
+        <!-- Books
+        <section class="books resume-section" id="books">
+            <div class="resume-section-content">
+                <h2 class="mb-5">Určitě si přečti</h2>
+                <div class="row active-with-click">
+                    <div class="col-md-4 col-sm-6 col-xs-12">
+                        <article class="material-card Primary">
+                            <h2>
+                                <span>David Menasche</span>
+                                <strong>
+                                    <i class="fa fa-fw fa-book"></i>
+                                    Mělo to smysl?!
+                                </strong>
+                            </h2>
+                            <div class="mc-content">
+                                <div class="img-container">
+                                    <img class="img-responsive"
+                                        src="https://www.obalkyknih.cz/file/cover/1791413/preview510">
+                                </div>
+                                <div class="mc-description">
+                                    Učitelovo poslední putování za základními životními lekcemi. David Menasche se
+                                    naplno věnoval práci středoškolského profesora angličtiny. Při výkladu navazoval se
+                                    svými studenty jedinečné pouto...
+                                </div>
+                            </div>
+                            <a class="mc-btn-action">
+                                <i class="fa fa-bars"></i>
+                            </a>
+                            <div class="mc-footer social-icons">
+                                <h4>ISBN: 978-80-7321-833-1</h4>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://en.wikipedia.org/wiki/David_Menasche"><i
+                                        class="fab fa-wikipedia-w"></i></a>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://obalkyknih.cz/view?isbn=9788073218331"><i class="fas fa-link"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12">
+                        <article class="material-card Primary">
+                            <h2>
+                                <span>Anders de la Motte</span>
+                                <strong>
+                                    <i class="fa fa-fw fa-book"></i>
+                                    Game
+                                </strong>
+                            </h2>
+                            <div class="mc-content">
+                                <div class="img-container">
+                                    <img class="img-responsive"
+                                        src="https://www.obalkyknih.cz/file/cover/2134735/preview510">
+                                </div>
+                                <div class="mc-description">
+                                    Třicetiletý Henrik Pettersson, zvaný HP, se vrací z nočního tahu stockholmskou
+                                    podzemní dráhou domů. Na sedadle proti němu leží mobilní telefon, který po chvíli
+                                    zabliká a vyzve ho </br> WANNA PLAY GAME?
+                                </div>
+                            </div>
+                            <a class="mc-btn-action">
+                                <i class="fa fa-bars"></i>
+                            </a>
+                            <div class="mc-footer social-icons">
+                                <h4>
+                                    ISBN: 978-80-242-3923-1
+                                </h4>
+                                <a class="social-icon" target="_newtab" href="https://twitter.com/AndersdelaMotte"><i
+                                        class="fab fa-twitter"></i></a>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://www.youtube.com/watch?v=8ayG-ELX3JY"><i
+                                        class="fab fa-youtube"></i></a>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://obalkyknih.cz/view?isbn=9788024239231"><i class="fas fa-link"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12">
+                        <article class="material-card Primary">
+                            <h2>
+                                <span>Mordecai Richler</span>
+                                <strong>
+                                    <i class="fa fa-fw fa-book"></i>
+                                    Učňovská léta Duddyho Kravitze
+                                </strong>
+                            </h2>
+                            <div class="mc-content">
+                                <div class="img-container">
+                                    <img class="img-responsive"
+                                        src="https://www.obalkyknih.cz/file/cover/1458979/preview510">
+                                </div>
+                                <div class="mc-description">
+                                    Chlap bez půdy je nula". Při své zarputilé honbě za majetkem se pouští do
+                                    krkolomných čachrů a podvodů a přes všechny nezdary nikdy neztrácí víru, že jeho sen
+                                    skutečně stojí za to. ...
+                                </div>
+                            </div>
+                            <a class="mc-btn-action">
+                                <i class="fa fa-bars"></i>
+                            </a>
+                            <div class="mc-footer social-icons">
+                                <h4>ISBN: 9788072035052</h4>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://cs.wikipedia.org/wiki/Mordecai_Richler"><i
+                                        class="fab fa-wikipedia-w"></i></a>
+                                <a class="social-icon" target="_newtab"
+                                    href="https://obalkyknih.cz/view?isbn=8072035053"><i class="fas fa-link"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>-->
+        <!-- Bootstrap core JS-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+        <!-- Third party plugin JS-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-176810645-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'UA-176810645-1');
+
+            $(function () {
+                $('.material-card > .mc-btn-action').click(function () {
+                    var card = $(this).parent('.material-card');
+                    var icon = $(this).children('i');
+                    icon.addClass('fa-spin-fast');
+
+                    if (card.hasClass('mc-active')) {
+                        card.removeClass('mc-active');
+
+                        window.setTimeout(function () {
+                            icon
+                                .removeClass('fa-arrow-left')
+                                .removeClass('fa-spin-fast')
+                                .addClass('fa-bars');
+
+                        }, 800);
+                    } else {
+                        card.addClass('mc-active');
+
+                        window.setTimeout(function () {
+                            icon
+                                .removeClass('fa-bars')
+                                .removeClass('fa-spin-fast')
+                                .addClass('fa-arrow-left');
+
+                        }, 800);
+                    }
+                });
+            });
+        </script>
+        <!-- Include jsPDF from CDN -->
+
+        <!-- Tisk -->
+        <script>
+            document.getElementById('printButton').addEventListener('click', function () {
+                window.print();
+            });
+        </script>
+
+        <!-- Dynamický e-mail podle domény -->
+        <script>
+            (function () {
+                var host = (window.location.hostname || "").toLowerCase().replace(/^www\./, "");
+                var domain = "fukjemi.cz";
+                if (host === "petrfuk.cz" || host.endsWith(".petrfuk.cz") ||
+                    host === "fukpetr.cz" || host.endsWith(".fukpetr.cz")) {
+                    domain = "petrfuk.cz";
+                }
+                var email = "mail@" + domain;
+                var link = document.getElementById("dynamicEmail");
+                var span = link ? link.querySelector(".email-text") : null;
+                if (link) {
+                    link.href = "mailto:" + email;
+                    link.setAttribute("aria-label", "Napsat e-mail na " + email);
+                }
+                if (span) span.textContent = email;
+            })();
+        </script>
+
+        <!-- 1000 Miles Toggle & Section Script -->
+        <script>
+            (function () {
+                var toggle = document.getElementById("thousand-miles-toggle");
+                var section = document.getElementById("major-challenges");
+                var revealDate = new Date(2026, 6, 1); // 1. července 2026 (měsíc je 0-indexed)
+                var today = new Date();
+
+                // V development módu (localhost) se toggle vždy zobrazí
+                var isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+                // Toggle je vždy viditelný
+                toggle.style.display = 'block';
+
+                // Sekce "Velké akce" se zobrazí jen od 1.7.2026
+                if (today < revealDate) {
+                    section.style.display = 'none';
+                }
+            })();
+        </script>
+    </div>
+</body>
+
+</html>

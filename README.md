@@ -22,3 +22,12 @@
 | 21.8.2020 | Valašské kotáry | 4 | 1d9h48m | 83 km | 17h45m | 2,4 km/h |
 
 https://docs.google.com/spreadsheets/d/1Yk_01yz_XdbkHNOH5xT5khG2M_JIS7kdVSfBkQw7Gc8/edit?usp=sharing
+
+## Web
+
+Statické stránky bez sestavení, stačí je otevřít přes libovolný webový server (například `python3 -m http.server`).
+
+- `index.html`, `css/web.css`, `js/web.js`: úvodní stránka (rekord, závody, 1000 mil, vybavení, práce, pokoj)
+- `js/data.js`: závody, praxe, vybavení a další obsah
+- `cv.html`: původní web s tiskem životopisu
+- `pes3d/`: zdroj 3D modelu psa, viz `pes3d/README.md`

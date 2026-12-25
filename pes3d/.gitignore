@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+mesh.pkl
+js/nahled.bundle.js
+package-lock.json
+*.png

@@ -1,0 +1,1 @@
+import {vytvor} from './pes3d.js';window.PES3D=vytvor;
