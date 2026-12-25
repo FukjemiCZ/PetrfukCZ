@@ -101,7 +101,7 @@ def glb(path):
     for n in N:
         p=B[n][0];t=G(R0[n]-(R0[p] if p else 0));d=dict(name=n,translation=t.tolist());c=[IX[k] for k in N if B[k][0]==n]
         if c:d['children']=c
-        if n=='head':d['scale']=[1.0]*3;d['translation']=(t*.86).tolist()   # hlava v poměru k tělu podle fotek
+        if n=='head':d['scale']=[1.08]*3;d['translation']=(t*.86).tolist()   # hlava v poměru k tělu podle fotek
         nodes.append(d)
     ib=np.tile(np.eye(4),(len(N),1,1))
     for i,n in enumerate(N):ib[i,3,:3]=-G(R0[n])
