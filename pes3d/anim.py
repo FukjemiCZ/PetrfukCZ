@@ -38,15 +38,15 @@ def tail(P,a,wag=0):
 def ears(P,l,r=None):
     P.ex['earL']=qx(-l*D);P.ex['earR']=qx((l if r is None else r)*D)
 def stand(t=0,wag=16):
-    P=Pose(z=.25*np.sin(2*np.pi*t)-.5,neck=0,head=0);tail(P,(0,4,10,8),wag*np.sin(4*np.pi*t));ears(P,2*np.sin(2*np.pi*t));P.w['jaw']=(1+1*np.sin(4*np.pi*t))*D
+    P=Pose(z=.22*np.sin(6*np.pi*t)-.5,neck=3+.8*np.sin(6*np.pi*t),head=3+.8*np.sin(2*np.pi*t));tail(P,(-40,-70,-108,-140),wag*.6*np.sin(6*np.pi*t));ears(P,2*np.sin(2*np.pi*t));P.w['jaw']=P.w['head']+(1.5+1*np.sin(12*np.pi*t))*D
     for S in'LR':P.leg('f',S,18,4.5,0);P.leg('h',S,-23.5,4.5,0)
-    P.ex['head']=mul(qz(7*D*np.sin(2*np.pi*t)),qx(3*D*np.cos(2*np.pi*t)));return P
+    P.ex['neck']=qz(2*D*np.sin(2*np.pi*t));P.ex['head']=qz(2.5*D*np.sin(2*np.pi*t-.5));return P
 def foot(p,duty,S,h,c,fl):
     """dráha tlapky: opora dozadu, švih obloukem dopředu; vrací x, z, náklon nohy, náklon tlapky"""
     if p<duty:u=p/duty;return c+S*(.5-u),4.5+3*max(0,u-.8)/.2,-14+48*u*u,max(0,u-.8)*180
     u=(p-duty)/(1-duty);e=u*u*(3-2*u);return c+S*(e-.5),4.5+h*np.sin(np.pi*u)**.8+3*(1-u)**4,34-48*u+fl*np.sin(np.pi*u),36*(1-u)+(fl+15)*np.sin(np.pi*u)
 def walk(t):
-    s=np.sin;T=2*np.pi*t;P=Pose(z=-1.3+.5*s(2*T),root=1*s(2*T),neck=6+2*s(2*T+1),head=5+1.5*s(2*T));tail(P,(4,10,14,4),13*s(T));ears(P,3*s(2*T));P.w['jaw']=P.w['head']+5*D
+    s=np.sin;T=2*np.pi*t;P=Pose(z=-1.3+.5*s(2*T),root=1*s(2*T),neck=8+1.2*s(2*T+1),head=6+.6*s(2*T));tail(P,(4,10,14,4),13*s(T));ears(P,3*s(2*T));P.w['jaw']=P.w['head']+5*D
     P.ex['root']=qx(2*D*s(T));P.ex['chest']=qx(-3*D*s(T))
     for S,o in(('L',0),('R',.5)):
         x,z,f,k=foot((t+o)%1,.62,25,5,-23,26);P.leg('h',S,x,z,f*.8,k)
@@ -60,17 +60,17 @@ def run(t):
         x,z,f,k=foot((t+.5+o*1.2)%1,.3,54,14,21,72);P.leg('f',S,x,z,f,k)
     return P
 def sit(t,w=9):
-    s=np.sin;T=2*np.pi*t;P=Pose(z=-29.6,x=-2,root=-54,spine=-46+.6*s(T),chest=-44+.8*s(T),neck=-20,head=-1+1.5*s(T));tail(P,(-30,-14,-50,-96),w*s(2*T)*1.6);ears(P,3*s(T),-5*s(T));P.w['jaw']=P.w['head']+(1.5+1.5*s(4*T))*D
+    s=np.sin;T=2*np.pi*t;P=Pose(z=-29.6,x=-2,root=-54,spine=-46+.6*s(3*T),chest=-44+.8*s(3*T),neck=-17,head=1+1*s(T));tail(P,(-30,-14,-50,-96),w*s(4*T)*1.3);ears(P,3*s(T),-5*s(T));P.w['jaw']=P.w['head']+(2+1.2*s(8*T))*D
     fx=P.pos['f1L'][0]+2
     for S in'LR':P.leg('f',S,fx,4.5,0);P.leg('h',S,-8,4.2,-66,0)
     for S,k in(('L',1),('R',-1)):P.ex['h1'+S]=qz(16*k*D)
-    P.ex['head']=mul(qz(10*D*s(T)),qx(8*D*s(T+1)));return P
+    P.ex['neck']=qz(2.5*D*s(T));P.ex['head']=mul(qz(3*D*s(T-.5)),qx(2*D*s(T+1)));return P
 def lie(t):
-    s=np.sin;T=2*np.pi*t;P=Pose(z=-29.6,root=-3,spine=-5+.5*s(T),chest=-10+.6*s(T),neck=4,head=6+1.2*s(T));tail(P,(-48,-30,-52,-98),24+10*s(2*T));ears(P,3*s(T),-3*s(T))
+    s=np.sin;T=2*np.pi*t;P=Pose(z=-29.6,root=-3,spine=-5+.5*s(3*T),chest=-10+.6*s(3*T),neck=4+.8*s(T),head=6+.8*s(T-.4));tail(P,(-48,-30,-52,-98),24+10*s(2*T));ears(P,3*s(T),-3*s(T))
     for S,k in(('L',1),('R',-1)):
         x=P.pos['f1'+S][0];P.leg('f',S,x+24,3.6 if S=='L' else 6.2,-70,-6);P.leg('h',S,-9,4,-66,0);P.ex['h1'+S]=qz(20*k*D);P.ex['f2'+S]=qz(-24*k*D)
-    P.ex['head']=mul(qz(9*D*s(T)),qx(6*D*s(T+1)));return P
-CL={'stoji':(stand,24,2.4),'jde':(walk,24,1.0),'bezi':(run,24,.5),'sedi':(sit,24,3.2),'lezi':(lie,24,4)}
+    P.ex['neck']=qz(2.5*D*s(T));P.ex['head']=mul(qz(3*D*s(T-.5)),qx(1.5*D*s(T+1)));return P
+CL={'stoji':(stand,48,6.0),'jde':(walk,24,1.0),'bezi':(run,24,.5),'sedi':(sit,48,7.2),'lezi':(lie,48,8)}
 def glb(path):
     PR=pickle.load(open('mesh.pkl','rb'));bin=b'';BV=[];AC=[]
     def acc(a,ct,ty,norm=False,mm=False,tgt=None):
@@ -101,7 +101,7 @@ def glb(path):
     for n in N:
         p=B[n][0];t=G(R0[n]-(R0[p] if p else 0));d=dict(name=n,translation=t.tolist());c=[IX[k] for k in N if B[k][0]==n]
         if c:d['children']=c
-        if n=='head':d['scale']=[1.17]*3   # hlava v poměru k tělu podle fotek
+        if n=='head':d['scale']=[1.0]*3;d['translation']=(t*.86).tolist()   # hlava v poměru k tělu podle fotek
         nodes.append(d)
     ib=np.tile(np.eye(4),(len(N),1,1))
     for i,n in enumerate(N):ib[i,3,:3]=-G(R0[n])
